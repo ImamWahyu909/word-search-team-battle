@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Search Team Battle</title>
+<style>
+:root{--ink:#183451;--muted:#60758c;--line:#d4e2ef;--teal:#079b8b;--gold:#b97808}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 8% 8%,#ffe4bd 0,transparent 34%),radial-gradient(ellipse at 94% 12%,#bfe5ff 0,transparent 36%),radial-gradient(ellipse at 82% 92%,#e2d6ff 0,transparent 34%),linear-gradient(135deg,#fff8ed,#eff8ff 52%,#f5f0ff)}
+.wrap{max-width:1240px;margin:auto}.top{text-align:center;margin:0 0 20px}.top h1{font-size:clamp(27px,4vw,42px);margin:0;color:#173b5c}.top h1 span{color:#079b8b}.top p{margin:6px;color:#60758c;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:16px;align-items:start}
+.panel{background:rgba(255,255,255,.94);border:1px solid #cbdced;border-radius:18px;padding:17px;box-shadow:0 12px 30px #34577718}
+.panel h2{font-size:17px;margin:0 0 13px}.board-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.pill{font-size:11px;background:#e6f3ff;border:1px solid #c7dfef;padding:6px 10px;border-radius:99px;color:#315675}
+.board-area{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center}
+.timerbox{background:linear-gradient(160deg,#fff0d8,#ffe1c0);border:1px solid #f1c98f;border-radius:15px;padding:12px 6px;text-align:center}
+.timer-label{font-size:10px;font-weight:900;letter-spacing:1px;color:#98600c}.timer{font-size:32px;line-height:1.2;font-weight:950;color:#a75c00;font-variant-numeric:tabular-nums;margin:6px 0}.timer.urgent{color:#c12c3c;animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+.timerbox button{width:100%;padding:8px 4px;font-size:11px}
+.grid{display:grid;min-height:100px;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:620px;margin:auto;width:100%}
+.cell{aspect-ratio:1;border-radius:7px;background:#fff;color:#173451;display:grid;place-items:center;font-weight:950;font-size:clamp(12px,2vw,21px);box-shadow:inset 0 -3px 0 #dce8f2;border:1px solid #d4e2ef;transition:background .18s,border-color .18s,transform .18s}
+.cell.revealed{background:#8bd5ff!important;border-color:#1684c4!important;color:#073b60!important;box-shadow:inset 0 -3px 0 #4aa9e0}
+.cell.correct-flash{background:#53e69a!important;border:2px solid #07834f!important;color:#064b35!important;transform:scale(1.09);box-shadow:0 0 0 4px #53e69a88,0 0 18px #20c878!important;z-index:2}
+
+.found{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.found h3{font-size:13px;margin:0 0 9px;color:#078575}.found-list{display:flex;flex-wrap:wrap;gap:7px;min-height:30px}.found-chip{background:#d9f5e9;color:#176447;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:850}.empty{font-size:12px;color:#8293a6}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.team{border:1px solid var(--line);background:#f2f7fd;border-radius:11px;padding:9px 4px;text-align:center}.team.active{border:2px solid var(--teal);background:#e1f7f1}.team b{display:block;font-size:12px}.score{font-size:25px;font-weight:950;color:var(--gold);margin-top:2px}.team small{font-size:9px;color:#9aabba}
+.turnbox{background:linear-gradient(120deg,#e2f4ff,#e8f7f1);border:1px solid #b9dccc;border-radius:13px;padding:12px;margin-bottom:13px}.turnlabel{color:#60758c;font-size:10px;text-transform:uppercase;letter-spacing:1.4px}.turnname{font-size:20px;font-weight:950;margin:3px 0}.turnsub{font-size:11px;color:#60758c}
+label{display:block;font-size:12px;color:#405875;font-weight:800;margin:10px 0 6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #b8cde0;background:#fff;color:#173451;font-size:17px;font-weight:850;text-transform:uppercase;outline:none}input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #079b8b22}input::placeholder{color:#8a9bae}
+button{border:0;border-radius:9px;padding:11px 13px;font-weight:900;cursor:pointer;font-size:13px}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--teal);color:white;width:100%;margin-top:9px}.secondary{background:#e4edf7;color:#294764;border:1px solid #cbd9e8}.danger{background:#fae5e7;color:#9d2938;border:1px solid #efc5ca}.btnrow{display:flex;gap:8px;margin-top:8px}.btnrow button{flex:1}
+.team-select{width:100%;padding:11px 12px;border:1px solid #b8cde0;border-radius:10px;background:#fff;color:#173451;font-weight:850;font-size:14px;outline:none}.team-select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #079b8b22}
+.feedback{min-height:32px;margin-top:9px;font-size:12px;color:var(--muted);line-height:1.4}.feedback.good{color:#16734e}.feedback.bad{color:#b42335}
+.category-panel{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.category-panel h3{font-size:14px;margin:0 0 9px}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.catbtn{background:#eef5fc;border:1px solid #d3e2ef;color:#31516e;text-align:left;padding:10px;border-radius:10px}.catbtn.selected{background:#dff6f0;border:2px solid #079b8b;color:#087565}.catbtn span{display:block;font-size:12px;font-weight:900}.catbtn small{display:block;font-size:10px;color:#73879b;margin-top:3px;font-weight:600}
+@media(max-width:850px){body{padding:12px}.layout{grid-template-columns:1fr}.panel{padding:13px}.board-area{grid-template-columns:72px minmax(0,1fr);gap:8px}.grid{gap:3px}.cell{border-radius:5px}.timer{font-size:27px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.catbtn{padding:8px 6px}}
+@media(max-width:430px){.board-area{grid-template-columns:62px minmax(0,1fr)}.cell{font-size:12px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.catbtn:disabled{background:#d5d9de!important;color:#7b8490!important;border-color:#b8bec6!important;opacity:1;cursor:not-allowed}.catbtn.used{background:#d5d9de!important;color:#7b8490!important;border-color:#b8bec6!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>WORD SEARCH <span>TEAM BATTLE</span></h1><p>3 TIM • 12 PEMAIN • TEMUKAN KATA SECARA HORIZONTAL → ATAU VERTIKAL ↓</p><button id="soundToggle" class="secondary" type="button" style="margin-top:9px">🔊 SUARA AKTIF</button></header>
+<div class="layout">
+<section class="panel">
+ <div class="board-head"><h2>🔎 PAPAN HURUF 10 × 10</h2><button class="secondary" id="revealBtn" type="button">TAMPILKAN SEMUA</button></div><div style="margin:-5px 0 11px"><span class="pill">CARI KATA: → HORIZONTAL &nbsp; | &nbsp; ↓ VERTIKAL</span></div>
+ <div class="board-area">
+  <div class="timerbox"><div class="timer-label">WAKTU</div><div class="timer" id="timer">60</div><button class="primary" id="startBtn">MULAI</button></div>
+  <div class="grid" id="grid"></div>
+ </div>
+ <div class="found"><h3>✓ KATA YANG SUDAH DITEMUKAN</h3><div class="found-list" id="foundList"><span class="empty">Kata yang berhasil dijawab akan muncul di sini.</span></div></div><div class="found" id="allAnswersPanel" style="display:none"><h3>🔓 SEMUA JAWABAN DALAM PAPAN</h3><div class="found-list" id="allAnswersList"></div></div>
+</section>
+<aside class="panel">
+ <h2>🏆 Skor Tim</h2><div class="teams" id="teams"></div><label for="teamSelect">Atur tim yang sedang bermain</label><select id="teamSelect" class="team-select"><option value="0">Tim A</option><option value="1">Tim B</option><option value="2">Tim C</option></select>
+ <div class="turnbox"><div class="turnlabel">Giliran sekarang</div><div class="turnname" id="turnName">Tim A · Pemain 1</div><div class="turnsub" id="turnSub">Pemain 1 dari 4 · Giliran 1 dari 12</div></div>
+ <label for="answer">Ketik kata yang ditemukan</label><input id="answer" placeholder="KETIK JAWABAN..." autocomplete="off" maxlength="20">
+ <button class="primary" id="submitBtn">PERIKSA JAWABAN</button>
+ <div class="feedback" id="feedback">LANGKAH 1: Tekan KOCOK KATEGORI. LANGKAH 2: Tekan MULAI. LANGKAH 3: Ketik kata yang ditemukan.</div>
+ <div class="btnrow"><button class="danger" id="resetBtn" style="width:100%">Ulangi Game</button></div>
+ <div class="category-panel"><h3>🎲 LANGKAH 1 — PILIH KATEGORI</h3><div id="pickStatus" class="feedback">Pilih tim, lalu tekan KOCOK KATEGORI</div><button class="primary" id="shuffleBtn" style="width:100%;margin:8px 0">KOCOK KATEGORI TIM A</button><div class="categories" id="categories"></div><small id="categoryProgress">Kategori terpilih: 0/6</small></div>
+</aside>
+</div>
+</div>
+<script>
+const SIZE=10;
+const CATEGORIES={
+ "HEWAN":["GAJAH","KUCING","KELINCI","HARIMAU","ZEBRA","MONYET","KAMBING","JERAPAH","BUAYA","SINGA"],
+ "BUAH":["APEL","MANGGA","PISANG","JERUK","ANGGUR","PEPAYA","DURIAN","RAMBUTAN","MELON","NANAS"],
+ "NEGARA":["INDONESIA","MALAYSIA","JEPANG","KANADA","BRASIL","MESIR","THAILAND","KOREA","ITALIA","SPANYOL"],
+ "PROFESI":["DOKTER","GURU","POLISI","NELAYAN","PETANI","KOKI","PILOT","HAKIM","ARSITEK","PERAWAT"],
+ "MAKANAN":["RENDANG","SATE","BAKSO","SOTO","PEMPEK","RAWON","GADOGADO","MARTABAK","NASIGORENG","OPOR"],
+ "BENDA":["KURSI","MEJA","LAMPU","BUKU","PENSIL","JENDELA","SEPATU","PAYUNG","KAMERA","JAMTANGAN"]
+};
+const teams=["A","B","C"];
+let category="HEWAN", WORDS=CATEGORIES[category], board=[], found=new Set(), allRevealed=false;
+let scores=[0,0,0], playerTurns=[0,0,0], teamSeconds=[60,60,60];
+let activeTeam=0, timerId=null, timerRunning=false;
+let categoryPickCounts=[0,0,0], usedCategories=new Set(), categorySelected=false, categoryOwner=null, boardVisible=false, reviewShown=false;
+
+const $=id=>document.getElementById(id);
+
+// Sound effects are synthesized in the browser; no external audio files are required.
+let soundEnabled=true, audioCtx=null;
+function audioReady(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return null;
+ if(!audioCtx)audioCtx=new AC();
+ if(audioCtx.state==="suspended")audioCtx.resume();
+ return audioCtx;
+}
+function tone(freq,duration=0.12,wave="sine",volume=0.07,delay=0){
+ if(!soundEnabled)return;
+ const ctx=audioReady();if(!ctx)return;
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type=wave;osc.frequency.setValueAtTime(freq,ctx.currentTime+delay);
+ gain.gain.setValueAtTime(0.0001,ctx.currentTime+delay);
+ gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+delay+0.012);
+ gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+delay+duration);
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.start(ctx.currentTime+delay);osc.stop(ctx.currentTime+delay+duration+0.03);
+}
+function playSound(kind){
+ if(!soundEnabled)return;
+ if(kind==="start"){tone(523,.13,"sine",.06);tone(659,.18,"sine",.06,.14);}
+ if(kind==="tick")tone(760,.07,"square",.035);
+ if(kind==="urgentTick"){tone(1040,.07,"square",.055);tone(1320,.06,"square",.035,.09);}
+ if(kind==="correct"){tone(523,.14,"sine",.07);tone(659,.14,"sine",.07,.12);tone(784,.22,"sine",.08,.24);tone(1047,.28,"sine",.07,.43);}
+ if(kind==="wrong"){tone(220,.18,"sawtooth",.045);tone(165,.22,"sawtooth",.04,.16);}
+ if(kind==="timeout"){tone(660,.18,"square",.06);tone(440,.18,"square",.06,.22);tone(330,.38,"square",.06,.44);}
+ if(kind==="switch"){tone(740,.1,"triangle",.045);tone(587,.16,"triangle",.045,.12);}
+}
+
+function makeBoard(){
+ for(let attempt=0;attempt<700;attempt++){
+  let b=Array.from({length:SIZE},()=>Array(SIZE).fill("")),ok=true;
+  for(const word of [...WORDS].sort((a,b)=>b.length-a.length)){
+   let placed=false;
+   for(let tries=0;tries<350&&!placed;tries++){
+    const vertical=Math.random()<.5;
+    let r=Math.floor(Math.random()*(vertical?SIZE-word.length+1:SIZE));
+    let c=Math.floor(Math.random()*(vertical?SIZE:SIZE-word.length+1));
+    let fits=true;
+    for(let k=0;k<word.length;k++){let rr=r+(vertical?k:0),cc=c+(vertical?0:k);if(b[rr][cc]&&b[rr][cc]!==word[k]){fits=false;break;}}
+    if(fits){for(let k=0;k<word.length;k++)b[r+(vertical?k:0)][c+(vertical?0:k)]=word[k];placed=true;}
+   }
+   if(!placed){ok=false;break;}
+  }
+  if(ok){for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(!b[r][c])b[r][c]="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random()*26)];return b;}
+ }
+ throw new Error("Gagal membuat papan untuk kategori ini.");
+}
+function stopTimer(){if(timerId!==null)clearInterval(timerId);timerId=null;timerRunning=false;}
+function updateTimer(){
+ const remaining=teamSeconds[activeTeam];
+ $("timer").textContent=remaining;
+ $("timer").classList.toggle("urgent",remaining<=10);
+ $("startBtn").textContent=timerRunning?"BERJALAN":(remaining<=0?"WAKTU HABIS":"MULAI");
+ $("startBtn").disabled=timerRunning||remaining<=0||!categorySelected||categoryOwner!==activeTeam;
+ $("revealBtn").disabled=!categorySelected||timerRunning||remaining>0;
+}
+function startTimer(){
+ if(!categorySelected){$("feedback").className="feedback bad";$("feedback").textContent="Pilih tim, lalu tekan KOCOK KATEGORI sebelum memulai.";return;}
+ if(timerRunning||teamSeconds[activeTeam]<=0)return;
+ boardVisible=true;renderBoard();
+ timerRunning=true;updateTimer();playSound("start");
+ // Enable the answer field as soon as the team timer starts.
+ $("answer").disabled=false;
+ $("submitBtn").disabled=false;
+ $("feedback").className="feedback";
+ $("feedback").textContent=`Waktu Tim ${teams[activeTeam]} berjalan. Empat pemain tim ini menggunakan waktu yang sama.`;
+ $("answer").focus();
+ timerId=setInterval(()=>{
+  teamSeconds[activeTeam]=Math.max(0,teamSeconds[activeTeam]-1);
+  if(teamSeconds[activeTeam]<=10&&teamSeconds[activeTeam]>0)playSound("urgentTick");
+  else if(teamSeconds[activeTeam]>10)playSound("tick");
+  updateTimer();
+  if(teamSeconds[activeTeam]<=0){
+   stopTimer();updateTimer();playSound("timeout");
+   $("feedback").className="feedback bad";
+   $("feedback").textContent=`Waktu Tim ${teams[activeTeam]} habis. Tekan TAMPILKAN SEMUA untuk melihat seluruh jawaban sebelum memilih kategori berikutnya.`;
+  }
+ },1000);
+}
+function findWordCells(word){
+ const cells=new Set();
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+  if(c+word.length<=SIZE){
+   let ok=true;for(let k=0;k<word.length;k++)if(board[r][c+k]!==word[k]){ok=false;break;}
+   if(ok)for(let k=0;k<word.length;k++)cells.add(r*SIZE+c+k);
+  }
+  if(r+word.length<=SIZE){
+   let ok=true;for(let k=0;k<word.length;k++)if(board[r+k][c]!==word[k]){ok=false;break;}
+   if(ok)for(let k=0;k<word.length;k++)cells.add((r+k)*SIZE+c);
+  }
+ }
+ return cells;
+}
+function renderBoard(){
+ const revealedCells=new Set();
+ if(allRevealed)for(const word of WORDS)for(const idx of findWordCells(word))revealedCells.add(idx);
+ $("grid").innerHTML=board.flat().map((ch,i)=>`<div class="cell ${revealedCells.has(i)?"revealed":""}">${boardVisible?ch:""}</div>`).join("");
+}
+function flashCorrectWord(word){
+ const cells=findWordCells(word),nodes=$("grid").children;
+ cells.forEach(i=>nodes[i]?.classList.add("correct-flash"));
+ setTimeout(()=>cells.forEach(i=>nodes[i]?.classList.remove("correct-flash")),1000);
+}
+function renderAllAnswers(){
+ $("allAnswersPanel").style.display=allRevealed?"block":"none";
+ $("revealBtn").textContent=allRevealed?"SEMBUNYIKAN SEMUA":"TAMPILKAN SEMUA";
+ $("allAnswersList").innerHTML=allRevealed?WORDS.map(w=>`<span class="found-chip" style="background:#d9f0ff;color:#07527d;border:1px solid #75c5f2">◆ ${w}</span>`).join(""):"";
+}
+function renderFound(){$("foundList").innerHTML=found.size?[...found].map(w=>`<span class="found-chip">✓ ${w}</span>`).join(""):'<span class="empty">Kata yang berhasil dijawab akan muncul di sini.</span>';}
+function renderTeams(){
+ $("teams").innerHTML=teams.map((t,i)=>`<div class="team ${activeTeam===i?"active":""}"><b>TIM ${t}</b><div class="score">${scores[i]}</div><small>POIN · ${playerTurns[i]}/4 PEMAIN</small></div>`).join("");
+}
+function renderTurn(){
+ const t=activeTeam, p=playerTurns[t]%4;
+ $("teamSelect").value=String(t);
+ $("turnName").textContent=`Tim ${teams[t]} · Pemain ${p+1}`;
+ $("turnSub").textContent=`Putaran pemain ${p+1} dari 4 · Jawaban benar tim ini: ${playerTurns[t]} · Sisa waktu: ${teamSeconds[t]} detik`;
+ $("answer").disabled=!timerRunning;$("submitBtn").disabled=!timerRunning;
+ updateTimer();renderTeams();
+}
+function selectTeam(index){
+ if(categorySelected && (teamSeconds[activeTeam]>0 || !reviewShown)){
+  $("teamSelect").value=String(activeTeam);
+  $("feedback").className="feedback bad";
+  $("feedback").textContent=teamSeconds[activeTeam]>0?"Selesaikan waktu tim yang sedang bermain terlebih dahulu.":"Tekan TAMPILKAN SEMUA untuk membuka jawaban sebelum berpindah ke tim berikutnya.";
+  return;
+ }
+ stopTimer();activeTeam=index;categorySelected=false;categoryOwner=null;boardVisible=false;reviewShown=false;renderBoard();playSound("switch");
+ $("answer").value="";
+ renderTurn();
+ $("feedback").className="feedback";
+ $("feedback").textContent=categoryPickCounts[index]>=2?`Tim ${teams[index]} sudah menggunakan 2 giliran memilih kategori.`:`Tim ${teams[index]} dipilih. Tekan KOCOK KATEGORI untuk mendapatkan kategori secara acak.`;
+ updateCategoryPicker();
+}
+function checkAnswer(){
+ const t=activeTeam,p=playerTurns[t];
+ if(!timerRunning){$("feedback").className="feedback bad";$("feedback").textContent="Tekan MULAI untuk menjalankan waktu tim terlebih dahulu.";return;}
+ // Pemain terus bergiliran berulang sampai waktu tim habis.
+ const val=$("answer").value.trim().toLocaleUpperCase("id-ID").replace(/[^A-Z]/g,""),fb=$("feedback");
+ if(!val){fb.className="feedback bad";fb.textContent="Ketik jawaban terlebih dahulu.";playSound("wrong");return;}
+ if(!WORDS.includes(val)){fb.className="feedback bad";fb.textContent="Jawaban belum tepat. Coba lagi sebelum waktu tim habis.";playSound("wrong");return;}
+ if(found.has(val)){fb.className="feedback bad";fb.textContent=`${val} sudah ditemukan. Cari kata lainnya.`;playSound("wrong");return;}
+ found.add(val);scores[t]+=100;playerTurns[t]++;playSound("correct");flashCorrectWord(val);
+ renderFound();renderTurn();
+ fb.className="feedback good";
+ fb.textContent=`Benar! ${val} ditemukan. Tim ${teams[t]} mendapat 100 poin. Waktu tim tetap berjalan.`;
+ $("answer").disabled=false;$("submitBtn").disabled=false;
+ $("answer").value="";
+ $("answer").focus();
+}
+function renderCategories(){
+ const cats=Object.keys(CATEGORIES);
+ $("categories").innerHTML=cats.map(cat=>{
+  const used=usedCategories.has(cat);
+  return `<button class="catbtn ${cat===category?"selected":""} ${used?"used":""}" data-cat="${cat}" ${used?"disabled":""}><span>${cat}</span><small>${used?"SUDAH DIPILIH":CATEGORIES[cat].length+" kata tersembunyi"}</small></button>`;
+ }).join("");
+}
+function updateCategoryPicker(){
+ const team=teams[activeTeam], count=categoryPickCounts[activeTeam], done=usedCategories.size>=6;
+ $("pickStatus").textContent=done?"SEMUA 6 KATEGORI SUDAH DIPILIH":`Tim ${team} memilih kategori (${count+1}/2)`;
+ $("shuffleBtn").disabled=done||count>=2;
+ $("shuffleBtn").textContent=done?"SEMUA KATEGORI TERPILIH":count>=2?`TIM ${team} SUDAH 2 GILIRAN`:`KOCOK KATEGORI TIM ${team}`;
+ $("categoryProgress").textContent=`Kategori terpilih: ${usedCategories.size}/6 · A ${categoryPickCounts[0]}/2 · B ${categoryPickCounts[1]}/2 · C ${categoryPickCounts[2]}/2`;
+ renderCategories();
+}
+function selectCategory(cat){
+ if(usedCategories.has(cat)||categoryPickCounts[activeTeam]>=2)return;
+ stopTimer();
+ usedCategories.add(cat);categoryPickCounts[activeTeam]++;
+ category=cat;WORDS=CATEGORIES[cat];found=new Set();allRevealed=false;boardVisible=false;reviewShown=false;board=makeBoard();
+ playerTurns=[0,0,0];teamSeconds=[60,60,60];categorySelected=true;categoryOwner=activeTeam;
+ renderBoard();renderFound();renderAllAnswers();$("answer").value="";
+ renderTurn();updateCategoryPicker();
+ $("feedback").className="feedback good";
+ $("feedback").textContent=`Kategori ${cat} didapat Tim ${teams[activeTeam]}. Kotak huruf masih tertutup. Tekan MULAI untuk membuka papan dan memulai waktu.`;
+}
+function shuffleCategory(){
+ if(categorySelected && (teamSeconds[activeTeam]>0 || !reviewShown)){
+  $("feedback").className="feedback bad";
+  $("feedback").textContent=teamSeconds[activeTeam]>0?"Tunggu sampai waktu habis sebelum mengocok kategori berikutnya.":"Tampilkan semua jawaban terlebih dahulu sebelum mengocok kategori berikutnya.";
+  return;
+ }
+ if(categoryPickCounts[activeTeam]>=2||usedCategories.size>=6)return;
+ const remaining=Object.keys(CATEGORIES).filter(c=>!usedCategories.has(c));
+ if(!remaining.length)return;
+ const chosen=remaining[Math.floor(Math.random()*remaining.length)];
+ playSound("switch");selectCategory(chosen);
+}
+$("revealBtn").onclick=()=>{
+ if(!categorySelected || timerRunning || teamSeconds[activeTeam]>0){$("feedback").className="feedback bad";$("feedback").textContent="TAMPILKAN SEMUA akan aktif setelah waktu 60 detik habis.";return;}
+ allRevealed=!allRevealed;reviewShown=true;
+ renderBoard();renderAllAnswers();
+};
+$("soundToggle").onclick=()=>{
+ soundEnabled=!soundEnabled;
+ $("soundToggle").textContent=soundEnabled?"🔊 SUARA AKTIF":"🔇 SUARA MATI";
+ if(soundEnabled){audioReady();playSound("start");}
+};
+$("startBtn").onclick=startTimer;
+$("shuffleBtn").onclick=shuffleCategory;
+$("submitBtn").onclick=checkAnswer;
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer();});
+$("teamSelect").onchange=e=>selectTeam(Number(e.target.value));
+$("resetBtn").onclick=()=>{
+ stopTimer();found=new Set();allRevealed=false;reviewShown=false;scores=[0,0,0];playerTurns=[0,0,0];teamSeconds=[60,60,60];activeTeam=0;
+ category="HEWAN";WORDS=CATEGORIES[category];categoryPickCounts=[0,0,0];usedCategories=new Set();categorySelected=false;categoryOwner=null;boardVisible=false;
+ board=makeBoard();renderBoard();renderFound();renderAllAnswers();$("answer").value="";
+ renderTurn();updateCategoryPicker();$("feedback").className="feedback";
+ $("feedback").textContent="Game diulang. Pilih tim, lalu tekan KOCOK KATEGORI.";
+};
+board=makeBoard();renderBoard();renderFound();renderAllAnswers();renderCategories();renderTurn();updateCategoryPicker();
+</script>
+</body>
+</html>
