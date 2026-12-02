@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAME CENTER | Team Championship</title>
+<style>
+:root{--ink:#142b4a;--muted:#64748b;--teal:#079b8d;--blue:#3978d6;--purple:#8156d9;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#ffe8c9 0,transparent 32%),radial-gradient(circle at 92% 12%,#d7efff 0,transparent 34%),linear-gradient(135deg,#f8fbff,#f2edff);padding:34px 22px 26px}
+.wrap{max-width:1120px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:48px}
+.brand{font-weight:900;letter-spacing:.12em;font-size:13px;color:#52647d}
+.status{font-size:12px;font-weight:800;background:#e4f7f1;color:#087d70;border:1px solid #bce9dc;padding:9px 13px;border-radius:99px}
+.hero{text-align:center;margin:0 auto 38px;max-width:760px}
+.kicker{font-size:12px;letter-spacing:.22em;font-weight:900;color:var(--teal);margin-bottom:12px}
+h1{font-size:clamp(38px,7vw,68px);line-height:.98;margin:0;font-weight:950;letter-spacing:-.055em}
+h1 span{color:var(--teal)}
+.sub{font-size:16px;color:var(--muted);line-height:1.6;margin:18px auto 0;max-width:620px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 16px;gap:12px}
+.section-head h2{font-size:19px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:rgba(255,255,255,.88);border:1px solid #dce5f0;border-radius:24px;padding:22px;box-shadow:0 14px 38px rgba(30,55,90,.08);display:flex;flex-direction:column;min-height:310px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--accent)}
+.icon{width:64px;height:64px;border-radius:19px;background:var(--wash);display:grid;place-items:center;font-size:32px;margin-bottom:18px}
+.tag{font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--accent);text-transform:uppercase}
+h3{font-size:23px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.03em}
+.desc{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 20px;flex:1}
+.open{display:block;text-align:center;text-decoration:none;background:var(--accent);color:white;font-size:13px;font-weight:900;padding:14px 16px;border-radius:13px;transition:transform .15s,filter .15s}
+.open:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.secondary{display:flex;justify-content:center;gap:12px;margin-top:12px;font-size:11px}
+.secondary a{color:var(--muted);text-decoration:none;font-weight:700}
+.secondary a:hover{color:var(--accent);text-decoration:underline}
+.quiz{--accent:#3978d6;--wash:#e8f1ff}.zoom{--accent:#8156d9;--wash:#f0eaff}.word{--accent:#079b8d;--wash:#e1f7f2}
+.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:30px;padding:18px 2px;border-top:1px solid #dce5f0;color:var(--muted);font-size:11px}
+.footer strong{color:var(--ink)}
+@media(max-width:800px){.games{grid-template-columns:1fr}.card{min-height:260px}.top{margin-bottom:34px}.section-head{align-items:start;flex-direction:column}.footer{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">★ TEAM CHAMPIONSHIP</div><div class="status">● GAME CENTER ONLINE</div></header>
+  <section class="hero">
+    <div class="kicker">WELCOME TO THE ARENA</div>
+    <h1>GAME <span>CENTER</span></h1>
+    <p class="sub">Pusat permainan dan tantangan tim. Pilih permainan, kumpulkan poin, dan buktikan tim terbaikmu!</p>
+  </section>
+  <div class="section-head"><h2>🎮 PILIH PERMAINAN</h2><p>3 GAMES AVAILABLE</p></div>
+  <main class="games">
+    <article class="card quiz">
+      <div class="icon">⚡</div><div class="tag">Buzzer Challenge</div>
+      <h3>Quiz Battle</h3>
+      <p class="desc">Adu cepat menekan buzzer dan jawab pertanyaan. Siapa paling cepat, dia berkesempatan merebut poin!</p>
+      <a class="open" href="https://imamwahyu909.github.io/quiz-battle/quiz_battle_v2_tampilan_revisi.html" target="_blank" rel="noopener">BUKA QUIZ BATTLE ↗</a>
+      <div class="secondary"><a href="https://imamwahyu909.github.io/quiz-battle/quiz_battle_v2_tampilan_revisi.html?mode=join&room=GAME01" target="_blank" rel="noopener">Link peserta / HP</a></div>
+    </article>
+    <article class="card zoom">
+      <div class="icon">🔍</div><div class="tag">Mystery Picture</div>
+      <h3>Zoom &amp; Guess</h3>
+      <p class="desc">Amati gambar yang dibuka sedikit demi sedikit. Tebak objek atau tokohnya sebelum tim lain!</p>
+      <a class="open" href="https://imamwahyu909.github.io/zoom-and-guess/zoom_guess_v19_requested_revisions.html" target="_blank" rel="noopener">BUKA ZOOM &amp; GUESS ↗</a>
+      <div class="secondary"><a href="https://imamwahyu909.github.io/zoom-and-guess/zoom_guess_v19_requested_revisions.html#peserta" target="_blank" rel="noopener">Link peserta / HP</a></div>
+    </article>
+    <article class="card word">
+      <div class="icon">🔠</div><div class="tag">Word Puzzle</div>
+      <h3>Word Search Team Battle</h3>
+      <p class="desc">Temukan kata tersembunyi pada papan huruf 10 × 10. Berpacu dengan waktu dan kumpulkan skor tim!</p>
+      <a class="open" href="https://imamwahyu909.github.io/word-search-team-battle/word_search_team_battle_v12_answer_reveal.html" target="_blank" rel="noopener">BUKA WORD SEARCH ↗</a>
+      <div class="secondary"><span>Mode host · dimainkan di layar utama</span></div>
+    </article>
+  </main>
+  <footer class="footer"><div><strong>GAME CENTER</strong> · Team Championship</div><div>Choose your game. Play as a team. Win together.</div></footer>
+</div>
+</body>
+</html>
