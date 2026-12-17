@@ -24,7 +24,7 @@ h3{font-size:23px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.03em}
 .open{display:block;text-align:center;text-decoration:none;background:var(--accent);color:white;font-size:13px;font-weight:900;padding:14px 16px;border-radius:13px;transition:transform .15s,filter .15s}
 .open:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .secondary{display:flex;justify-content:center;gap:12px;margin-top:12px;font-size:11px}.secondary a{color:var(--muted);text-decoration:none;font-weight:700}.secondary a:hover{color:var(--accent);text-decoration:underline}
-.quiz{--accent:#3978d6;--wash:#e8f1ff}.zoom{--accent:#8156d9;--wash:#f0eaff}.word{--accent:#079b8d;--wash:#e1f7f2}.gesture{--accent:#e05b91;--wash:#ffe7f1}.category{--accent:#e5a323;--wash:#fff3d6}
+.quiz{--accent:#3978d6;--wash:#e8f1ff}.zoom{--accent:#8156d9;--wash:#f0eaff}.word{--accent:#079b8d;--wash:#e1f7f2}.gesture{--accent:#e05b91;--wash:#ffe7f1}.category{--accent:#e5a323;--wash:#fff3d6}.karaoke{--accent:#d9468c;--wash:#ffe8f2}
 .footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:30px;padding:18px 2px;border-top:1px solid #dce5f0;color:var(--muted);font-size:11px}.footer strong{color:var(--ink)}
 @media(max-width:800px){.games{grid-template-columns:1fr}.card{min-height:260px}.top{margin-bottom:34px}.section-head{align-items:start;flex-direction:column}.footer{flex-direction:column;align-items:flex-start}}
 </style>
@@ -37,7 +37,7 @@ h3{font-size:23px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.03em}
     <h1>KUIS <span>TEAM 01</span></h1>
     <p class="sub">Pusat permainan dan tantangan tim. Pilih permainan, kumpulkan poin, dan buktikan tim terbaikmu!</p>
   </section>
-  <div class="section-head"><h2>🎮 PILIH PERMAINAN</h2><p>5 GAMES AVAILABLE</p></div>
+  <div class="section-head"><h2>🎮 PILIH PERMAINAN</h2><p>6 GAMES AVAILABLE</p></div>
   <main class="games">
     <article class="card quiz">
       <div class="icon">⚡</div><div class="tag">Buzzer Challenge</div>
@@ -74,8 +74,15 @@ h3{font-size:23px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.03em}
       <a class="open" href="category_battle_9_kategori.html" target="_blank" rel="noopener">BUKA CATEGORY BATTLE ↗</a>
       <div class="secondary"><span>Mode host · dimainkan di layar utama</span></div>
     </article>
+    <article class="card karaoke">
+      <div class="icon">🎤</div><div class="tag">Music &amp; Lyrics Challenge</div>
+      <h3>Karaoke Battle</h3>
+      <p class="desc">Dengarkan potongan lagu dari YouTube. Saat musik berhenti, tim harus menyanyikan kelanjutan lirik sebelum waktu habis.</p>
+      <a class="open" href="karaoke_battle.html" target="_blank" rel="noopener">BUKA KARAOKE BATTLE ↗</a>
+      <div class="secondary"><span>Mode host · YouTube Player</span></div>
+    </article>
   </main>
-  <div class="footer"><strong>KUIS TEAM 01 · GAME CENTER</strong><span>5 permainan tersedia</span></div>
+  <div class="footer"><strong>KUIS TEAM 01 · GAME CENTER</strong><span>6 permainan tersedia</span></div>
 </div>
 
 <!-- Game Center: 5 games including Category Battle -->
