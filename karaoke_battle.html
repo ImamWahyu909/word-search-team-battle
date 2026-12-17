@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Karaoke Battle — Demo</title>
+<style>
+:root{--bg:#080f26;--panel:#111d3d;--muted:#a9b6d2;--gold:#ffd166;--pink:#ff5c9a;--blue:#4e8cff;--green:#28c995}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#263d78 0,#101a3a 42%,#070c1c 100%);color:#fff;font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh;padding:18px}
+.app{max-width:1200px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{font-weight:950;letter-spacing:.13em;font-size:clamp(18px,3vw,28px)}.pill{border:1px solid #3b527e;background:#17274d;color:#c8d8ff;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:900}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.score{padding:12px;border-radius:15px;text-align:center;border:1px solid #ffffff22;background:#ffffff0c}.score small{display:block;font-weight:900;letter-spacing:.12em;font-size:11px}.score strong{font-size:clamp(26px,5vw,38px)}.a{color:#77aaff}.b{color:#ff83b1}.c{color:#5ce0b4}
+.main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr);gap:14px}.videoPanel,.control{background:#101b38;border:1px solid #ffffff20;border-radius:20px;padding:14px;box-shadow:0 18px 50px #0005}.videoHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.videoHead h2{font-size:15px;margin:0}.videoWrap{aspect-ratio:16/9;background:linear-gradient(135deg,#18294f,#080e20);border-radius:14px;overflow:hidden;display:grid;place-items:center;position:relative}.placeholder{text-align:center;padding:20px;color:#c6d4f5}.placeholder .yt{font-size:48px;color:#ff4545}.placeholder h3{margin:8px 0;font-size:19px}.placeholder p{font-size:12px;color:#a9b6d2;line-height:1.5}.videoWrap iframe{width:100%;height:100%;border:0}.videoMeta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:#c5d1eb}.videoMeta b{color:var(--gold)}
+.control h2{font-size:16px;margin:2px 0 12px}.field{margin:10px 0}.field label{display:block;font-size:11px;font-weight:900;color:#b9c7e5;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #35496f;border-radius:10px;background:#09132b;color:white;padding:11px;font-size:13px;outline:none}.times{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.btn{border:0;border-radius:11px;padding:12px 10px;color:white;font-weight:950;font-size:12px;cursor:pointer}.btn:active{transform:scale(.98)}.play{background:#168d68}.stop{background:#d63f68}.next{background:#3c6fd4}.ghost{background:#34415e}.good{background:#159a71}.pass{background:#a65b2b}.hint{font-size:11px;color:#9eafd1;line-height:1.5;margin-top:12px}.challenge{display:none;margin-top:14px;border:1px solid #f7c85a66;background:linear-gradient(135deg,#3b2b50,#17254a);border-radius:18px;padding:17px;text-align:center}.challenge.show{display:block}.challenge .big{font-size:clamp(24px,4vw,38px);font-weight:1000;color:var(--gold);margin:8px 0}.count{font-size:34px;font-weight:1000}.status{font-size:12px;color:#b7c8e9}.foot{text-align:center;color:#7789ad;font-size:10px;margin-top:16px}
+@media(max-width:820px){body{padding:12px}.main{grid-template-columns:1fr}.scores{gap:7px}.score{padding:9px}.control{order:2}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand">🎤 KARAOKE BATTLE</div><div class="pill">DEMO TAMPILAN HOST + LAYAR TV</div></header>
+<section class="scores">
+ <div class="score a"><small>TIM A</small><strong id="sa">0</strong></div><div class="score b"><small>TIM B</small><strong id="sb">0</strong></div><div class="score c"><small>TIM C</small><strong id="sc">0</strong></div>
+</section>
+<div class="main">
+ <section class="videoPanel">
+  <div class="videoHead"><h2>📺 LAYAR MUSIK</h2><span class="pill" id="playState">SIAP DIPUTAR</span></div>
+  <div class="videoWrap" id="videoWrap"><div class="placeholder"><div class="yt">▶</div><h3>VIDEO YOUTUBE AKAN TAMPIL DI SINI</h3><p>Masukkan link YouTube di panel kontrol.<br>Atur waktu mulai dan berhenti untuk mengambil bagian reff atau bagian lagu pilihan.</p></div></div>
+  <div class="videoMeta"><span>GILIRAN: <b id="turnLabel">TIM A</b></span><span id="rangeLabel">00:00 – 00:30</span></div>
+  <div class="challenge" id="challenge"><div class="pill">MUSIK BERHENTI!</div><div class="big">🎤 LANJUTKAN LIRIKNYA!</div><div class="status" id="challengeTeam">TIM A, nyanyikan kelanjutannya</div><div class="count" id="count">10</div><div class="status">detik untuk menjawab</div></div>
+ </section>
+ <aside class="control">
+  <h2>🎛️ PANEL KONTROL HOST</h2>
+  <div class="field"><label>LINK YOUTUBE</label><input id="url" placeholder="Tempel link YouTube di sini"></div>
+  <div class="times"><div class="field"><label>MULAI (DETIK)</label><input id="start" type="number" min="0" value="0"></div><div class="field"><label>BERHENTI (DETIK)</label><input id="end" type="number" min="1" value="30"></div></div>
+  <div class="field"><label>TIM YANG BERMAIN</label><select id="team"><option value="A">TIM A</option><option value="B">TIM B</option><option value="C">TIM C</option></select></div>
+  <div class="btns"><button class="btn play" onclick="loadAndPlay()">▶ PUTAR BAGIAN</button><button class="btn stop" onclick="stopMusic()">■ STOP / TANTANGAN</button><button class="btn good" onclick="correct()">✓ BENAR +100</button><button class="btn pass" onclick="nextTurn()">↪ PASS / BERIKUTNYA</button><button class="btn next" onclick="resetClip()">↻ ULANG BAGIAN</button><button class="btn ghost" onclick="clearChallenge()">TUTUP TANTANGAN</button></div>
+  <p class="hint">Demo ini menggunakan YouTube IFrame Player. Link video biasa atau youtu.be dapat ditempel. Waktu mulai/berhenti diisi dalam detik, misalnya 75 = 01:15. Saat STOP ditekan, tantangan lirik muncul. Host dapat menilai jawaban dengan BENAR atau lanjut dengan PASS.</p>
+ </aside>
+</div><div class="foot">DEMO KONSEP · Buka melalui HTTPS (GitHub Pages), bukan file HTML langsung. Memerlukan internet dan video yang mengizinkan embedding.</div>
+</div>
+<script>
+let player=null,apiReady=false,autoStop=null,countTimer=null,score={A:0,B:0,C:0};
+function idFromUrl(s){try{let u=new URL(s);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()}catch(e){}return null}
+function loadAPI(){if(window.YT&&YT.Player){apiReady=true;return}if(!document.getElementById('ytapi')){let t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}}
+window.onYouTubeIframeAPIReady=function(){apiReady=true}
+function getPlayer(videoId){return new Promise(resolve=>{if(player&&player.loadVideoById){resolve(player);return}let host=document.getElementById('videoWrap');host.innerHTML='<div id="ytplayer" style="width:100%;height:100%"></div>';player=new YT.Player('ytplayer',{videoId,playerVars:{autoplay:0,controls:1,rel:0,playsinline:1,origin:location.origin},events:{onReady:()=>resolve(player)}})})}
+async function loadAndPlay(){let vid=idFromUrl(document.getElementById('url').value.trim());if(!vid){alert('Masukkan link YouTube yang valid.');return}loadAPI();let wait=0;while(!apiReady&&wait<60){await new Promise(r=>setTimeout(r,100));wait++}if(!apiReady){alert('YouTube Player belum siap. Periksa koneksi internet.');return}let p=await getPlayer(vid),start=Math.max(0,Number(document.getElementById('start').value)||0),end=Math.max(start+1,Number(document.getElementById('end').value)||30);clearTimeout(autoStop);clearInterval(countTimer);document.getElementById('challenge').classList.remove('show');document.getElementById('playState').textContent='MUSIK BERPUTAR';document.getElementById('rangeLabel').textContent=fmt(start)+' – '+fmt(end);document.getElementById('turnLabel').textContent='TIM '+document.getElementById('team').value;p.loadVideoById({videoId:vid,startSeconds:start,endSeconds:end});autoStop=setTimeout(()=>stopMusic(),(end-start)*1000+700)}
+function stopMusic(){clearTimeout(autoStop);if(player&&player.pauseVideo)player.pauseVideo();document.getElementById('playState').textContent='MUSIK BERHENTI';document.getElementById('challengeTeam').textContent='TIM '+document.getElementById('team').value+', nyanyikan kelanjutannya';document.getElementById('challenge').classList.add('show');let n=10;document.getElementById('count').textContent=n;clearInterval(countTimer);countTimer=setInterval(()=>{n--;document.getElementById('count').textContent=n;if(n<=0)clearInterval(countTimer)},1000)}
+function correct(){let t=document.getElementById('team').value;score[t]+=100;document.getElementById('s'+t.toLowerCase()).textContent=score[t];clearInterval(countTimer);document.getElementById('playState').textContent='JAWABAN BENAR';document.getElementById('challenge').classList.remove('show')}
+function nextTurn(){clearInterval(countTimer);document.getElementById('challenge').classList.remove('show');let s=document.getElementById('team'),i=(s.selectedIndex+1)%3;s.selectedIndex=i;document.getElementById('turnLabel').textContent='TIM '+s.value;document.getElementById('playState').textContent='SIAP DIPUTAR'}
+function clearChallenge(){clearInterval(countTimer);document.getElementById('challenge').classList.remove('show');document.getElementById('playState').textContent='SIAP DIPUTAR'}
+function resetClip(){if(!player||!player.seekTo)return;let start=Math.max(0,Number(document.getElementById('start').value)||0);clearTimeout(autoStop);clearInterval(countTimer);document.getElementById('challenge').classList.remove('show');player.seekTo(start,true);player.playVideo();let end=Math.max(start+1,Number(document.getElementById('end').value)||30);autoStop=setTimeout(stopMusic,(end-start)*1000+700);document.getElementById('playState').textContent='MUSIK BERPUTAR'}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+</script></body></html>
